@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pacuí Resolve | Sua cidade, sua voz</title>
+<style>
+:root{--green:#176b4b;--green2:#23845d;--mint:#e8f5ee;--ink:#18352a;--muted:#66776f;--bg:#f5f8f6;--white:#fff;--line:#dce8e1;--orange:#f4a340}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(120deg,#12583f,#23845d);color:white;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #123d2b20}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.2rem}.logo{width:42px;height:42px;border-radius:13px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:24px}
+nav{display:flex;gap:22px}nav a{color:#eaf8f0;text-decoration:none;font-weight:600;font-size:.94rem}nav a:hover{text-decoration:underline}
+.hero{padding:65px 7% 58px;background:linear-gradient(135deg,#e8f5ee 0%,#f5f8f6 65%);display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.tag{display:inline-block;background:#d2eadc;color:#176b4b;padding:6px 12px;border-radius:99px;font-size:.8rem;font-weight:800;letter-spacing:.03em}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.08;margin:16px 0;color:#123e2c;letter-spacing:-.04em}h1 span{color:var(--green2)}
+.hero p{font-size:1.1rem;max-width:650px;color:#52685d}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{border:0;border-radius:12px;padding:13px 19px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.95rem}
+.primary{background:var(--green);color:white}.primary:hover{background:#10563b}.secondary{background:white;color:var(--green);border:1px solid var(--line)}
+.hero-card{background:white;padding:25px;border-radius:22px;box-shadow:0 14px 45px #173f2d12;border:1px solid #e4eee8}.hero-card .big{font-size:2.4rem;font-weight:900;color:var(--green)}.hero-card p{font-size:.95rem;margin:5px 0 18px}.mini-stat{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:.92rem}
+section{padding:55px 7%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.section-head h2{font-size:2rem;margin:0;color:#123e2c}.section-head p{margin:5px 0 0;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:white;border:1px solid var(--line);padding:22px;border-radius:18px}.feature .emoji{font-size:1.8rem}.feature h3{margin:10px 0 5px}.feature p{color:var(--muted);margin:0}
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 8px 30px #18352a08}.panel h2{margin:0 0 6px}.sub{color:var(--muted);font-size:.92rem;margin:0 0 20px}
+label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cddbd2;border-radius:10px;font:inherit;background:#fbfdfb;color:var(--ink)}textarea{min-height:105px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #c9e9d7;border-color:var(--green)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.filebox{border:1px dashed #a9c9b6;background:#f6fbf8;padding:14px;border-radius:10px;font-size:.88rem}.hint{font-size:.78rem;color:var(--muted);margin-top:5px}.form-actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.status-search{display:flex;gap:9px}.status-search input{flex:1;min-width:0}.request-list{display:grid;gap:12px;margin-top:18px}.request{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}.request-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.request h3{margin:0;font-size:1rem}.request small{color:var(--muted)}.pill{font-size:.75rem;font-weight:800;border-radius:99px;padding:5px 9px;white-space:nowrap;background:#fff2d9;color:#8b5a0c}.pill.recebida{background:#e9eefb;color:#345a9b}.pill.resolvida{background:#e2f5e9;color:#176b4b}.request p{margin:9px 0;color:#53665b;font-size:.9rem}.empty{padding:25px;text-align:center;color:var(--muted);background:#f7faf8;border-radius:12px}
+.about{background:#eaf4ee}.about-inner{max-width:900px;margin:auto;text-align:center}.about-inner p{color:#52685d;font-size:1.05rem}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:28px;text-align:left}.step{background:white;border-radius:15px;padding:20px}.step strong{display:block;color:var(--green);font-size:1.05rem;margin-bottom:5px}
+footer{background:#123e2c;color:#eaf5ee;padding:28px 7%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.9rem}footer p{margin:3px 0;color:#c7ddd0}
+.toast{position:fixed;bottom:20px;right:20px;background:#123e2c;color:white;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px #0002;display:none;z-index:10;max-width:320px}
+@media(max-width:800px){header{padding:14px 5%;}nav{gap:12px}nav a{font-size:.8rem}.hero{grid-template-columns:1fr;padding:45px 5%}.hero-card{max-width:500px}section{padding:42px 5%}.features,.content-grid,.steps{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.form-row{grid-template-columns:1fr}}
+@media(max-width:480px){nav a:nth-child(2){display:none}.brand{font-size:1rem}.logo{width:36px;height:36px}.status-search{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">📍</div><span>Pacuí <strong>Resolve</strong></span></div>
+  <nav><a href="#como-funciona">Como funciona</a><a href="#registrar">Registrar problema</a><a href="#acompanhar">Acompanhar</a><a href="#mapa">Mapa da cidade</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <span class="tag">São João do Pacuí • MG</span>
+    <h1>Uma cidade melhor começa com <span>uma atitude.</span></h1>
+    <p>Viu um buraco na rua, uma lâmpada apagada ou lixo acumulado? Registre aqui. O <strong>Pacuí Resolve</strong> aproxima moradores e prefeitura para cuidar da nossa cidade.</p>
+    <div class="hero-actions"><a class="btn primary" href="#registrar">＋ Registrar um problema</a><a class="btn secondary" href="#acompanhar">Acompanhar solicitação ↓</a></div>
+  </div>
+  <div class="hero-card">
+    <div class="tag">Nossa cidade, nossa responsabilidade</div>
+    <div class="big">📣 Sua voz importa!</div>
+    <p>Uma plataforma simples para comunicar problemas urbanos e acompanhar cada solicitação.</p>
+    <div class="mini-stat"><span>🛣️ Infraestrutura</span><strong>Mais cuidado</strong></div>
+    <div class="mini-stat"><span>💡 Iluminação</span><strong>Mais segurança</strong></div>
+    <div class="mini-stat"><span>♻️ Limpeza</span><strong>Mais qualidade de vida</strong></div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="section-head"><div><h2>O que você pode comunicar?</h2><p>Pequenos registros podem ajudar a melhorar toda a comunidade.</p></div></div>
+  <div class="features">
+    <article class="feature"><div class="emoji">🛣️</div><h3>Buracos e vias</h3><p>Registre buracos, calçadas danificadas e outros problemas nas ruas.</p></article>
+    <article class="feature"><div class="emoji">💡</div><h3>Iluminação pública</h3><p>Avise sobre postes apagados ou pontos com iluminação insuficiente.</p></article>
+    <article class="feature"><div class="emoji">🗑️</div><h3>Lixo e limpeza</h3><p>Informe locais com lixo acumulado ou necessidade de limpeza.</p></article>
+  </div>
+</section>
+
+<section id="registrar">
+  <div class="section-head"><div><h2>Registrar um problema</h2><p>Preencha as informações para ajudar a equipe responsável a localizar o problema.</p></div></div>
+  <div class="content-grid">
+    <div class="panel">
+      <h2>Nova solicitação</h2><p class="sub">Os campos com * são obrigatórios.</p>
+      <form id="reportForm">
+        <label for="category">Tipo de problema *</label>
+        <select id="category" required><option value="">Selecione uma categoria</option><option>Buraco ou via danificada</option><option>Iluminação pública</option><option>Lixo ou limpeza urbana</option><option>Outro problema urbano</option></select>
+        <label for="title">Título da solicitação *</label><input id="title" required maxlength="80" placeholder="Ex.: Poste apagado na Rua das Flores">
+        <label for="description">Descrição *</label><textarea id="description" required maxlength="600" placeholder="Conte o que aconteceu e algum detalhe que ajude a equipe..."></textarea>
+        <div class="form-row"><div><label for="location">Localização / rua *</label><input id="location" required placeholder="Rua, bairro ou ponto de referência"></div><div><label for="date">Data em que percebeu</label><input id="date" type="date"></div></div>
+        <div class="filebox"><div class="hint">O envio de fotos ainda não está disponível nesta versão integrada.</div></div>
+        <div class="form-row"><div><label for="name">Nome (opcional)</label><input id="name" maxlength="60" placeholder="Como podemos te chamar?"></div><div><label for="contact">Contato (opcional)</label><input id="contact" maxlength="80" placeholder="E-mail ou telefone"></div></div>
+        <div class="form-actions"><button class="btn primary" type="submit">Enviar solicitação ↗</button><button class="btn secondary" type="reset">Limpar formulário</button></div>
+        <p class="hint">Ao enviar, você concorda em compartilhar os dados preenchidos para fins de encaminhamento da solicitação.</p>
+      </form>
+    </div>
+    <div class="panel" id="acompanhar">
+      <h2>Acompanhe sua solicitação</h2><p class="sub">Digite o número de protocolo gerado após o registro.</p>
+      <div class="status-search"><input id="protocolSearch" placeholder="Ex.: PAC-0123456789ABCDEF0123456789ABCDEF"><button class="btn primary" id="searchBtn">Buscar</button></div>
+      <div id="searchResult" class="request-list"><div class="empty">🔎 Seu protocolo aparecerá aqui.</div></div>
+      <div style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
+        <strong>Como funciona o status?</strong>
+        <p class="hint">🟡 Recebida: registrada no sistema.<br>🔵 Em análise: encaminhada para avaliação.<br>🟢 Resolvida: problema marcado como concluído.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="mapa">
+  <div class="section-head">
+    <div><h2>Mapa de São João do Pacuí</h2><p>Consulte a cidade e visualize os locais dos problemas registrados.</p></div>
+    <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=S%C3%A3o+Jo%C3%A3o+do+Pacu%C3%AD+MG" target="_blank" rel="noopener">Abrir no Google Maps ↗</a>
+  </div>
+  <div class="panel" style="padding:10px;overflow:hidden">
+    <iframe title="Mapa de São João do Pacuí, Minas Gerais"
+      src="https://maps.google.com/maps?q=S%C3%A3o%20Jo%C3%A3o%20do%20Pacu%C3%AD%2C%20MG&t=&z=13&ie=UTF8&iwloc=&output=embed"
+      width="100%" height="420" style="border:0;border-radius:14px;display:block"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <p class="hint" style="margin-top:10px">O mapa é fornecido pelo Google Maps. Nesta versão demonstrativa, os registros ainda não aparecem como marcadores no mapa.</p>
+</section>
+
+<section class="about">
+  <div class="about-inner">
+    <span class="tag">Pacuí Resolve</span><h2>Conectar a população é o primeiro passo para transformar a cidade.</h2>
+    <p>O projeto busca melhorar a comunicação entre os moradores de São João do Pacuí e a prefeitura, facilitando o registro de problemas de infraestrutura e o acompanhamento das solicitações. Com a colaboração da comunidade e do poder público, queremos contribuir para uma cidade mais organizada, segura e bem cuidada.</p>
+    <div class="steps"><div class="step"><strong>01 · Registre</strong>Descreva o problema e informe onde ele está.</div><div class="step"><strong>02 · Acompanhe</strong>Consulte o protocolo e veja as atualizações.</div><div class="step"><strong>03 · Transforme</strong>Com a parceria da prefeitura, a solicitação pode virar ação.</div></div>
+  </div>
+</section>
+</main>
+<footer><div><strong>📍 Pacuí Resolve</strong><p>Uma iniciativa para cuidar de São João do Pacuí.</p></div><div><p>Projeto comunitário • Solicitações online</p><p>© 2026 Pacuí Resolve</p></div></footer>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://bmtaybrqxqltxmnbkrje.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ZGo2VZrGonaIdga7-VvVHg_aCNUKGjP';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const form=document.getElementById('reportForm');
+const toast=document.getElementById('toast');
+const searchResult=document.getElementById('searchResult');
+const protocolSearch=document.getElementById('protocolSearch');
+const searchButton=document.getElementById('searchBtn');
+const submitButton=form.querySelector('button[type="submit"]');
+
+function showToast(msg){toast.textContent=msg;toast.style.display='block';setTimeout(()=>toast.style.display='none',4000)}
+function statusClass(status){return status==='Resolvida'?'resolvida':status==='Em análise'?'':'recebida'}
+function formatDate(value){return new Date(value).toLocaleDateString('pt-BR')}
+function isMissingRpc(error){return error&&(error.code==='PGRST202'||error.status===404)}
+function card(item){
+  return `<article class="request"><div class="request-top"><div><h3>${escapeHtml(item.title)}</h3><small>Protocolo: <strong>${escapeHtml(item.protocol)}</strong></small></div><span class="pill ${statusClass(item.status)}">${escapeHtml(item.status)}</span></div><p>${escapeHtml(item.category)} · 📍 ${escapeHtml(item.location)}</p><p>${escapeHtml(item.description)}</p><small>Registrada em ${formatDate(item.created_at)}</small></article>`;
+}
+function escapeHtml(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  submitButton.disabled=true;
+  submitButton.textContent='Enviando...';
+  try{
+    const request={
+      category:document.getElementById('category').value,
+      title:document.getElementById('title').value.trim(),
+      description:document.getElementById('description').value.trim(),
+      location:document.getElementById('location').value.trim(),
+      observed_on:document.getElementById('date').value||null,
+      reporter_name:document.getElementById('name').value.trim()||null,
+      reporter_contact:document.getElementById('contact').value.trim()||null
+    };
+    const {data:protocol,error}=await supabaseClient.rpc('create_request',{
+      p_category:request.category,
+      p_title:request.title,
+      p_description:request.description,
+      p_location:request.location,
+      p_observed_on:request.observed_on,
+      p_reporter_name:request.reporter_name,
+      p_reporter_contact:request.reporter_contact
+    });
+    if(error) throw error;
+    if(typeof protocol!=='string'||!protocol) throw new Error('O banco não retornou um protocolo.');
+    const item={...request,protocol,status:'Recebida',created_at:new Date().toISOString()};
+    form.reset();
+    searchResult.innerHTML=card(item);
+    protocolSearch.value=protocol;
+    showToast('Solicitação registrada! Guarde seu protocolo: '+protocol);
+  }catch(error){
+    console.error('Falha ao registrar solicitação no Supabase:',error);
+    showToast(isMissingRpc(error)?'RPC create_request não encontrada. Execute supabase.sql no SQL Editor.':'Não foi possível registrar a solicitação. Tente novamente.');
+  }finally{
+    submitButton.disabled=false;
+    submitButton.textContent='Enviar solicitação ↗';
+  }
+});
+
+async function searchRequest(){
+  const protocol=protocolSearch.value.trim().toUpperCase();
+  if(!/^PAC-[0-9A-F]{32}$/.test(protocol)){
+    searchResult.innerHTML='<div class="empty">Digite um protocolo válido (PAC- seguido de 32 caracteres).</div>';
+    return;
+  }
+  searchButton.disabled=true;
+  searchButton.textContent='Buscando...';
+  try{
+    const {data,error}=await supabaseClient.rpc('get_request',{p_protocol:protocol});
+    if(error) throw error;
+    const item=data&&data[0];
+    searchResult.innerHTML=item?card(item):'<div class="empty">Não encontramos esse protocolo. Confira o número digitado.</div>';
+  }catch(error){
+    console.error('Falha ao consultar solicitação no Supabase:',error);
+    searchResult.innerHTML=isMissingRpc(error)?'<div class="empty">RPC get_request não encontrada. Execute supabase.sql no SQL Editor do Supabase.</div>':'<div class="empty">Não foi possível consultar agora. Tente novamente.</div>';
+  }finally{
+    searchButton.disabled=false;
+    searchButton.textContent='Buscar';
+  }
+}
+searchButton.addEventListener('click',searchRequest);
+protocolSearch.addEventListener('keydown',e=>{if(e.key==='Enter')searchRequest()});
+</script>
+</body>
+</html>
